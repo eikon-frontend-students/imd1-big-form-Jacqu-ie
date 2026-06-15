@@ -1,5 +1,58 @@
 /* AI help */
+/* Initialize EmailJS */
+emailjs.init("LwrcD-BRQKRmT5cQk");
+
+/* Handle form submission */
+document.getElementById("love-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  emailjs.sendForm("service_z7kiv9d", "template_gxr2hsj", this).then(
+    () => {
+      console.log("Email sent!");
+
+      // show success screen
+      document
+        .querySelectorAll(".step")
+        .forEach((s) => s.classList.remove("active"));
+      document.querySelector(".success-message").classList.add("active");
+    },
+    (error) => {
+      console.log("FAILED...", error);
+      alert("Something went wrong");
+    },
+  );
+});
+
+emailjs.sendForm(
+  "service_z7kiv9d",
+  "template_gxr2hsj",
+  document.getElementById("love-form"),
+);
+/* Show the color in mail */
+function hueToHex(h) {
+  const color = `hsl(${h}, 80%, 55%)`;
+
+  // create temp element to convert
+  const el = document.createElement("div");
+  el.style.color = color;
+  document.body.appendChild(el);
+
+  const rgb = getComputedStyle(el).color;
+  document.body.removeChild(el);
+
+  const result = rgb.match(/\d+/g).map(Number);
+
+  return `rgb(${result[0]}, ${result[1]}, ${result[2]})`;
+}
+const hue = document.getElementById("hue").value;
+const color = hueToHex(hue);
+emailjs.send("service_xxx", "template_xxx", {
+  hue: hue,
+  color: color,
+});
+
 /* Swithing steps */
+
 const steps = document.querySelectorAll(".step");
 let current = 0;
 
@@ -7,8 +60,37 @@ function showStep(index) {
   steps.forEach((step) => step.classList.remove("active"));
   steps[index].classList.add("active");
 }
+function updateRequiredFields() {
+  steps.forEach((step, i) => {
+    const inputs = step.querySelectorAll("input");
+
+    inputs.forEach((input) => {
+      input.disabled = i !== current;
+    });
+  });
+}
 /* Next/Back buttons*/
 function nextStep() {
+  const currentStep = steps[current];
+  const requiredInputs = currentStep.querySelectorAll("input[required]");
+
+  for (const input of requiredInputs) {
+    if (!input.checkValidity()) {
+      input.reportValidity();
+      return;
+    }
+  }
+  const checkboxes = currentStep.querySelectorAll('input[name="affection"]');
+
+  if (checkboxes.length > 0) {
+    const oneChecked = [...checkboxes].some((cb) => cb.checked);
+
+    if (!oneChecked) {
+      alert("Please select at least one way you show affection.");
+      return;
+    }
+  }
+
   if (current < steps.length - 1) {
     current++;
     showStep(current);
@@ -137,8 +219,24 @@ function updateRequiredFields() {
     });
   });
 }
-//Submit form//
-document.getElementById("love-form").addEventListener("submit", function () {
-  // allow Web3Forms to handle it naturally
-  console.log("form submitted");
+//Close success message and reset form//
+const closeBtn = document.querySelector(".close-btn");
+
+closeBtn.addEventListener("click", () => {
+  // cacher le message de succès
+  document.querySelector(".success-message").classList.remove("active");
+
+  // revenir au début
+  current = 0;
+  showStep(current);
+
+  //  vider le formulaire
+  document.getElementById("love-form").reset();
 });
+uploadState.style.display = "flex";
+previewState.style.display = "none";
+
+previewImg.src = "";
+previewImg.style.display = "none";
+
+fileStatus.textContent = "No file selected";
