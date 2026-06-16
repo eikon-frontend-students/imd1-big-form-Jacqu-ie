@@ -1,0 +1,513 @@
+/*Generic styles*/
+:root {
+  --heart-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='black' d='M23.3 3c-2.8 0-5.2 1.5-6.6 3.7C15.2 4.5 12.8 3 10 3 5 3 1 7 1 12c0 8.2 7.4 13.2 15.7 18.2 8.3-5 15.3-10 15.3-18.2 0-5-3.7-9-8.7-9z'/%3E%3C/svg%3E");
+} /* Heart shape*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+/* position: fixed → keeps video locked to the screen (doesn’t scroll)
+top: 0; left: 0 → anchors it to top-left corner
+width: 100%; height: 100% → fills the screen
+object-fit: cover → crops video nicely instead of stretching it
+z-index: -1 → pushes it behind everything else */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+body {
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Zilla Slab";
+  font-size: 20px;
+  min-height: 100vh; /* ensures the body takes up at least the full height of the viewport */
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+/* Centering the main elements */
+fieldset,
+.intro,
+.success-message {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Intro styles */
+.intro {
+  width: min(519px, 100%);
+  min-height: 590px;
+  border-radius: 20px;
+  background: #fef9f3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+.intro-text {
+  max-width: 28ch;
+}
+
+/* Card styles */
+.decorative-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-top: 47px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 82px;
+}
+.spacing {
+  gap: 0px;
+}
+
+/* Text styles */
+h1 {
+  font-size: 40px;
+  color: #7e160d;
+  letter-spacing: 4px;
+}
+h2 {
+  color: #7e160d;
+  font-family: Agraham;
+  font-size: 40px;
+  font-weight: 400;
+}
+.text {
+  height: 56px;
+  width: 100%;
+  align-self: stretch;
+  border-radius: 20px;
+  border: 2px solid #7e160d;
+  background: #fcebd7;
+  padding: 0 20px;
+  font-size: 16px;
+}
+input::placeholder {
+  opacity: 0.9;
+}
+
+/*Form styles*/
+fieldset {
+  width: min(795px, 100%);
+  padding: 47px 89px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 82px;
+  border-radius: 20px;
+  background: #fef9f3;
+  border: none;
+  margin-bottom: 50px;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  max-width: 617pxpx;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Checkbox group styles */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* center the whole group */
+  font-size: 16px;
+  font-weight: 300;
+  gap: 16px 45px;
+}
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+input[type="checkbox"] {
+  accent-color: #7e160d;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+/* Range input styles */
+.range {
+  width: 100%;
+  accent-color: #7e160d;
+  height: 10px;
+  border-radius: 999px;
+  outline: 2px solid #7e160d;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%237e160d' d='M23.3 3c-2.8 0-5.2 1.5-6.6 3.7C15.2 4.5 12.8 3 10 3 5 3 1 7 1 12c0 8.2 7.4 13.2 15.7 18.2 8.3-5 15.3-10 15.3-18.2 0-5-3.7-9-8.7-9z'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+/*Color range styles*/
+.color-picker {
+  -webkit-appearance: none; /* removes default styling to be able to personalize */
+  appearance: none;
+  background: transparent;
+  border-radius: 100px;
+  background: linear-gradient(
+    90deg,
+    #ff453a 0%,
+    #ff991d 12%,
+    #fbff11 25%,
+    #0afd37 38%,
+    #6be9ff 50%,
+    #0073ff 63%,
+    #ae22ff 75%,
+    #ff21f8 87.5%,
+    #ff0004 100%
+  );
+  height: 42px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  accent-color: #7e160d;
+}
+/* WebKit browsers for the heart thumb (Chrome then Safari) */
+.color-picker::-webkit-slider-thumb {
+  -webkit-appearance: none;
+
+  width: 30px;
+  height: 30px;
+
+  background: var(--thumb-color, #fef9f3);
+
+  -webkit-mask: var(--heart-mask) center / contain no-repeat;
+  mask: var(--heart-mask) center / contain no-repeat;
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.color-picker::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+
+  background: var(--thumb-color, #7e160d);
+
+  mask: var(--heart-mask) center / contain no-repeat;
+
+  cursor: pointer;
+}
+/* Heart preview */
+.color-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.color-align {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+.heart-preview {
+  width: 50px;
+  height: 50px;
+
+  background: hsl(0, 80%, 55%); /* default */
+
+  -webkit-mask: var(--heart-mask) center / contain no-repeat;
+  mask: var(--heart-mask) center / contain no-repeat;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+/*Files input styles*/
+.upload-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.file-input {
+  display: flex;
+  padding: 22px 113px;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  align-self: stretch;
+  border-radius: 20px;
+  border: 2px dashed #7e160d;
+  background: rgba(252, 235, 215, 0.5);
+}
+.formats {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+}
+.custom-file-upload input {
+  display: none;
+}
+.custom-file-upload {
+  width: 100%;
+}
+
+/*File preview styles*/
+.file-preview {
+  display: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#preview-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: none;
+  border: 2px solid #7e160d;
+}
+
+#file-status {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Mail input styles */
+.mail {
+  height: 66px;
+  width: 100%;
+  max-width: 409px;
+  align-self: stretch;
+  border-radius: 20px;
+  border: 2px solid #7e160d;
+  background: #fcebd7;
+  padding: 0 20px;
+  font-size: 20px;
+}
+
+/* Buttons styles */
+.back {
+  display: flex;
+  padding: 12px 30px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 56px;
+  border: 2px solid #7e160d;
+  background: #fcebd7;
+  color: #7e160d;
+  font-family: "Zilla Slab";
+  font-size: 16px;
+  font-weight: 600;
+}
+.next {
+  display: flex;
+  padding: 12px 30px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 56px;
+  background: #7e160d;
+  color: #fcebd7;
+  font-family: "Zilla Slab";
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+}
+.actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.confirm {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  max-width: 617px;
+  padding: 82px 89px;
+}
+
+input[type="submit"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 56px;
+  background: #7e160d;
+  color: #fcebd7;
+}
+
+.big-btn {
+  appearance: none;
+  border: none;
+
+  border-radius: 86.435px;
+  background: #7e160d;
+  color: #fcebd7;
+  font-family: "Zilla Slab";
+  font-weight: 700;
+  font-size: 32px;
+  padding: 19px 46px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Success message styles */
+.success-message {
+  width: 471px;
+  height: 303px;
+  border-radius: 20px;
+  background: #fef9f3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border-radius: 400px;
+  height: 36px;
+  width: 36px;
+  background: #7e160d;
+  color: #fcebd7;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Step visibility */
+.step {
+  display: none;
+}
+.step.active {
+  display: flex; /* or block depending on your layout */
+}
+
+/* Hover btn effects */
+button {
+  transition:
+    background 0.35s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.next:hover,
+.big-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(126, 22, 13, 0.2);
+  background: #962117;
+  cursor: pointer;
+}
+.back:hover {
+  background: #7e160d;
+  color: #fcebd7;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+    font-size: 18px;
+  }
+
+  .intro {
+    min-height: auto;
+    padding: 40px 24px;
+  }
+
+  fieldset {
+    padding: 32px 24px;
+    margin-bottom: 0;
+  }
+
+  .card {
+    gap: 48px;
+  }
+
+  .decorative-top {
+    gap: 24px;
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: 32px;
+    text-align: center;
+  }
+
+  .content {
+    gap: 24px;
+  }
+
+  .checkbox-group {
+    justify-content: flex-start;
+    gap: 12px 24px;
+  }
+
+  .file-input {
+    padding: 22px 24px;
+  }
+
+  .color-align {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .confirm {
+    padding: 48px 0;
+  }
+
+  .actions {
+    gap: 16px;
+  }
+
+  .big-btn {
+    font-size: 24px;
+    padding: 16px 34px;
+  }
+
+  .success-message {
+    width: 100%;
+    max-width: 471px;
+  }
+}
